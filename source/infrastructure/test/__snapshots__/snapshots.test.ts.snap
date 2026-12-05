@@ -2060,74 +2060,7 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
           "Fn::Join": [
             "",
             [
-              "{\\"Version\\":\\"2012-10-17\\",\\"Statement\\":[{\\"Sid\\":\\"DenyAllExceptAwsNukeSupportedServices\\",\\"Effect\\":\\"Deny\\",\\"NotAction\\":[",
-              "\\"access-analyzer:*\\",\\"acm:*\\",\\"acm-pca:*\\",\\"amplify:*\\",\\"aoss:*\\",\\"apigateway:*\\",\\"appconfig:*\\",\\"application-autoscaling:*\\",\\"applicationinsights:*\\",\\"appmesh:*\\",\\"apprunner:*\\",\\"appstream:*\\",\\"appsync:*\\",\\"aps:*\\",\\"athena:*\\",\\"autoscaling:*\\",\\"autoscaling-plans:*\\",\\"backup:*\\",\\"batch:*\\",\\"bedrock:*\\",\\"bedrock-agentcore:*\\",\\"budgets:*\\",\\"cloud9:*\\",\\"clouddirectory:*\\",\\"cloudformation:*\\",\\"cloudfront:*\\",\\"cloudhsm:*\\",\\"cloudsearch:*\\",\\"cloudshell:*\\",\\"cloudtrail:*\\",\\"cloudwatch:*\\",\\"codeartifact:*\\",\\"codebuild:*\\",\\"codecommit:*\\",\\"codedeploy:*\\",\\"codeguru-profiler:*\\",\\"codeguru-reviewer:*\\",\\"codepipeline:*\\",\\"codestar:*\\",\\"cognito-identity:*\\",\\"cognito-idp:*\\",\\"comprehend:*\\",\\"config:*\\",\\"dms:*\\",\\"datapipeline:*\\",\\"dax:*\\",\\"databrew:*\\",\\"devicefarm:*\\",\\"docdb-elastic:*\\",\\"ds:*\\",\\"dsql:*\\",\\"dynamodb:*\\",\\"ec2:*\\",\\"ec2messages:*\\",\\"ecr:*\\",\\"ecr-public:*\\",\\"ecs:*\\",\\"elasticfilesystem:*\\",\\"eks:*\\",\\"eks-auth:*\\",\\"elasticache:*\\",\\"elasticbeanstalk:*\\",\\"es:*\\",\\"elastictranscoder:*\\",\\"elasticloadbalancing:*\\",\\"elasticmapreduce:*\\",\\"events:*\\",\\"execute-api:*\\",\\"firehose:*\\",\\"fms:*\\",\\"fsx:*\\",\\"gamelift:*\\",\\"globalaccelerator:*\\",\\"glue:*\\",\\"grafana:*\\",\\"guardduty:*\\",\\"iam:*\\",\\"imagebuilder:*\\",\\"inspector:*\\",\\"inspector2:*\\",\\"iot:*\\",\\"iotsitewise:*\\",\\"iottwinmaker:*\\",\\"kendra:*\\",\\"kinesis:*\\",\\"kinesisanalytics:*\\",\\"kinesisvideo:*\\",\\"kms:*\\",\\"lakeformation:*\\",\\"lambda:*\\",\\"lightsail:*\\",\\"logs:*\\",\\"machinelearning:*\\",\\"macie2:*\\",\\"managedblockchain:*\\",\\"mediaconvert:*\\",\\"medialive:*\\",\\"mediapackage:*\\",\\"mediastore:*\\",\\"mediatailor:*\\",\\"memorydb:*\\",\\"mgn:*\\",\\"mq:*\\",\\"kafka:*\\",\\"neptune-db:*\\",\\"networkmanager:*\\",\\"opensearch:*\\",\\"opsworks:*\\",\\"opsworks-cm:*\\",\\"sms-voice:*\\",\\"q:*\\",\\"pipes:*\\",\\"polly:*\\",\\"qldb:*\\",\\"quicksight:*\\",\\"rds:*\\",\\"redshift:*\\",\\"redshift-serverless:*\\",\\"rekognition:*\\",\\"resource-explorer-2:*\\",\\"resource-groups:*\\",\\"robomaker:*\\",\\"route53:*\\",\\"route53resolver:*\\",\\"s3:*\\",\\"s3files:*\\",\\"s3tables:*\\",\\"s3vectors:*\\",\\"sagemaker:*\\",\\"scheduler:*\\",\\"secretsmanager:*\\",\\"securityhub:*\\",\\"servicecatalog:*\\",\\"servicediscovery:*\\",\\"ses:*\\",\\"states:*\\",\\"signer:*\\",\\"sdb:*\\",\\"sns:*\\",\\"sqs:*\\",\\"ssm:*\\",\\"ssm-guiconnect:*\\",\\"ssmmessages:*\\",\\"storagegateway:*\\",\\"sts:*\\",\\"tag:*\\",\\"textract:*\\",\\"timestream:*\\",\\"transcribe:*\\",\\"transfer:*\\",\\"waf:*\\",\\"wafv2:*\\",\\"workspaces:*\\",\\"xray:*\\"",
-              {
-                "Fn::If": [
-                  "HasAdditionalAllowedServices",
-                  {
-                    "Fn::Join": [
-                      "",
-                      [
-                        ",\\"",
-                        {
-                          "Fn::Join": [
-                            "\\",\\"",
-                            {
-                              "Ref": "AdditionalAllowedServices"
-                            }
-                          ]
-                        },
-                        "\\""
-                      ]
-                    ]
-                  },
-                  ""
-                ]
-              },
-              "],\\"Resource\\":[\\"*\\"],\\"Condition\\":",
-              "{\\"ArnNotLike\\":{\\"aws:PrincipalARN\\":[",
-              {
-                "Fn::Join": [
-                  "",
-                  [
-                    "\\"arn:aws:iam::*:role/InnovationSandbox-",
-                    {
-                      "Ref": "Namespace"
-                    },
-                    "*\\",\\"arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_",
-                    {
-                      "Ref": "Namespace"
-                    },
-                    "_IsbAdmins*\\",\\"arn:aws:iam::*:role/stacksets-exec-*\\",\\"arn:aws:iam::*:role/AWSControlTowerExecution\\""
-                  ]
-                ]
-              },
-              {
-                "Fn::If": [
-                  "HasAdditionalPrincipalExceptions",
-                  {
-                    "Fn::Join": [
-                      "",
-                      [
-                        ",\\"",
-                        {
-                          "Fn::Join": [
-                            "\\",\\"",
-                            {
-                              "Ref": "AdditionalPrincipalExceptions"
-                            }
-                          ]
-                        },
-                        "\\""
-                      ]
-                    ]
-                  },
-                  ""
-                ]
-              },
-              "]}}",
-              "}]}"
+              "{\\"Version\\":\\"2012-10-17\\",\\"Statement\\":[{\\"Sid\\":\\"AllowAllServices\\",\\"Effect\\":\\"Allow\\",\\"Action\\":[\\"*\\"],\\"Resource\\":[\\"*\\"]}]}"
             ]
           ]
         },
@@ -2177,20 +2110,22 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
           "Statement": [
             {
               "Action": [
+                "account:CloseAccount",
+                "account:EnableRegion",
+                "account:DisableRegion",
+                "account:PutAlternateContact",
+                "account:DeleteAlternateContact",
                 "aws-portal:ModifyAccount",
                 "aws-portal:ViewAccount",
-                "cloudtrail:CreateServiceLinkedChannel",
-                "cloudtrail:UpdateServiceLinkedChannel",
-                "iam:CreateUser",
-                "networkmanager:AssociateTransitGatewayConnectPeer",
-                "networkmanager:DisassociateTransitGatewayConnectPeer",
-                "networkmanager:StartOrganizationServiceAccessUpdate",
-                "ram:CreateResourceShare",
-                "ram:EnableSharingWithAwsOrganization",
-                "ssm:ModifyDocumentPermission",
-                "wafv2:DisassociateFirewallManager",
-                "wafv2:PutFirewallManagerRuleGroups",
-                "cloudtrail:LookupEvents"
+                "organizations:*",
+                "iam:CreateAccountAlias",
+                "iam:DeleteAccountAlias",
+                "iam:CreateSAMLProvider",
+                "iam:DeleteSAMLProvider",
+                "iam:UpdateSAMLProvider",
+                "iam:CreateOpenIDConnectProvider",
+                "iam:DeleteOpenIDConnectProvider",
+                "oam:*"
               ],
               "Condition": {
                 "ArnNotLike": {
@@ -2277,36 +2212,25 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
               },
               "Effect": "Deny",
               "Resource": "*",
-              "Sid": "SecurityAndIsolationRestrictions"
+              "Sid": "DenyAccountAndOrganizationSettings"
             },
             {
               "Action": [
                 "aws-portal:ModifyBilling",
                 "aws-portal:ModifyPaymentMethods",
+                "aws-portal:ViewBilling",
+                "aws-portal:ViewPaymentMethods",
+                "budgets:ModifyBudget",
+                "budgets:DeleteBudget",
                 "ce:CreateAnomalyMonitor",
                 "ce:CreateAnomalySubscription",
                 "ce:CreateCostCategoryDefinition",
                 "ce:CreateNotificationSubscription",
                 "ce:CreateReport",
                 "ce:UpdatePreferences",
-                "devicefarm:Purchase*",
-                "devicefarm:RenewOffering",
-                "dynamodb:Purchase*",
-                "ec2:AcceptReservedInstancesExchangeQuote",
-                "ec2:EnableIpamOrganizationAdminAccount",
-                "ec2:ModifyReservedInstances",
-                "ec2:Purchase*",
-                "elasticache:Purchase*",
-                "es:Purchase*",
-                "glacier:Purchase*",
-                "mediaconnect:Purchase*",
-                "medialive:Purchase*",
-                "rds:Purchase*",
-                "redshift:Purchase*",
-                "shield:AssociateDRTRole",
-                "shield:CreateProtection",
-                "shield:CreateSubscription",
-                "shield:UpdateEmergencyContactSettings"
+                "cur:ModifyReportDefinition",
+                "cur:DeleteReportDefinition",
+                "purchase-orders:*"
               ],
               "Condition": {
                 "ArnNotLike": {
@@ -2393,10 +2317,17 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
               },
               "Effect": "Deny",
               "Resource": "*",
-              "Sid": "CostImplicationRestrictions"
+              "Sid": "DenyBillingAndCostManagement"
             },
             {
               "Action": [
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:ModifyReservedInstances",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:PurchaseHostReservation",
+                "ec2:PurchaseScheduledInstances",
+                "rds:PurchaseReservedDBInstancesOffering",
+                "redshift:PurchaseReservedNodeOffering",
                 "account:EnableRegion",
                 "auditmanager:DeregisterOrganizationAdminAccount",
                 "auditmanager:RegisterOrganizationAdminAccount",
@@ -2412,38 +2343,19 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
                 "directconnect:CreateInterconnect",
                 "drs:CreateExtendedSourceServer",
                 "elasticache:PurchaseReservedCacheNodesOffering",
-                "events:CreatePartnerEventSource",
-                "glacier:AbortVaultLock",
-                "glacier:CompleteVaultLock",
-                "glacier:InitiateVaultLock",
-                "glacier:SetVaultAccessPolicy",
-                "iotevents:PutLoggingOptions",
-                "iotsitewise:CreateBulkImportJob",
-                "lambda:CreateCodeSigningConfig",
-                "license-manager:CreateLicenseConversionTaskForResource",
-                "macie2:UpdateOrganizationConfiguration",
-                "mediaConvert:CreateQueue",
-                "medialive:ClaimDevice",
-                "mgn:*",
-                "robomaker:CreateDeploymentJob",
-                "robomaker:CreateFleet",
-                "robomaker:CreateRobot",
-                "robomaker:DeregisterRobot",
-                "robomaker:RegisterRobot",
-                "robomaker:SyncDeploymentJob",
-                "robomaker:UpdateRobotDeployment",
-                "route53domains:*",
-                "s3-object-lambda:PutObjectLegalHold",
-                "s3-object-lambda:PutObjectRetention",
-                "s3:PutObjectLegalHold",
-                "ses:PutDeliverabilityDashboardOption",
-                "storagegateway:*",
-                "wam:*",
-                "wellarchitected:UpdateGlobalSettings",
-                "workmail:AssumeImpersonationRole",
-                "workmail:CreateImpersonationRole",
-                "workmail:UpdateImpersonationRole",
-                "workspaces:ModifyAccount"
+                "es:PurchaseReservedElasticsearchInstanceOffering",
+                "es:PurchaseReservedInstanceOffering",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "savingsplans:CreateSavingsPlan",
+                "mediaconnect:PurchaseOffering",
+                "medialive:PurchaseOffering",
+                "shield:CreateSubscription",
+                "shield:CreateProtection",
+                "shield:AssociateDRTRole",
+                "shield:UpdateEmergencyContactSettings",
+                "route53domains:RegisterDomain",
+                "route53domains:RenewDomain",
+                "route53domains:TransferDomain"
               ],
               "Condition": {
                 "ArnNotLike": {
@@ -2530,7 +2442,7 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
               },
               "Effect": "Deny",
               "Resource": "*",
-              "Sid": "OperationalRestrictions"
+              "Sid": "DenyReservedInstanceAndSavingsPlanPurchases"
             },
             {
               "Action": "events:PutRule",
@@ -46470,7 +46382,7 @@ exports[`IsbDataStack Snapshot > matches the snapshot 1`] = `
         "ConfigurationProfileId": {
           "Ref": "ConfigNukeConfigHostedConfigurationConfigurationProfileEC3A0164"
         },
-        "Content": "regions:\\n  - global # further AWS regions will be added dynamically from CleanupConfig\\nbypass-alias-check-accounts:\\n  - \\"%CLEANUP_ACCOUNT_ID%\\"\\nsettings:\\n  CloudFormationStack:\\n    DisableDeletionProtection: true\\n    CreateRoleToDeleteStack: true\\n  CognitoUserPool:\\n    DisableDeletionProtection: true\\n  DSQLCluster:\\n    DisableDeletionProtection: true\\n  DynamoDBTable:\\n    DisableDeletionProtection: true\\n  EC2Image:\\n    IncludeDisabled: true\\n    IncludeDeprecated: true\\n    DisableDeregistrationProtection: true\\n  EC2Instance:\\n    DisableStopProtection: true\\n    DisableDeletionProtection: true\\n  ELBv2:\\n    DisableDeletionProtection: true\\n  LightsailInstance:\\n    ForceDeleteAddOns: true\\n  NeptuneCluster:\\n    DisableDeletionProtection: true\\n  NeptuneInstance:\\n    DisableClusterDeletionProtection: true\\n    DisableDeletionProtection: true\\n  NeptuneGraph:\\n    DisableDeletionProtection: true\\n  QLDBLedger:\\n    DisableDeletionProtection: true\\n  QuickSightSubscription:\\n    DisableTerminationProtection: true\\n  RDSInstance:\\n    DisableDeletionProtection: true\\n  S3Bucket:\\n    BypassGovernanceRetention: true\\n    RemoveObjectLegalHold: true\\nresource-types:\\n  excludes:\\n    - S3Object # Let the S3Bucket delete all Objects instead of individual objects (optimization)\\n    - ConfigServiceConfigurationRecorder\\n    - ConfigServiceDeliveryChannel\\nblocklist:\\n  - \\"%HUB_ACCOUNT_ID%\\" # placeholder HUB_ACCOUNT_ID will be dynamically replaced during CodeBuild execution\\naccounts:\\n  \\"%CLEANUP_ACCOUNT_ID%\\": # placeholder CLEANUP_ACCOUNT_ID will be dynamically replaced during CodeBuild execution\\n    filters:\\n      CloudFormationStack:\\n        - type: glob\\n          value: StackSet-Isb-* # protects sandbox account stack set instance from being deleted\\n      CloudTrailTrail:\\n        - type: glob\\n          value: aws-controltower-*\\n        - type: exact\\n          value: all-org-cloud-trail\\n      CloudWatchEventsRule:\\n        - property: Name\\n          type: glob\\n          value: aws-controltower-*\\n        - property: Name\\n          type: contains\\n          value: AWSControlTower\\n      IAMRole:\\n        - type: exact\\n          value: \\"%CLEANUP_ROLE_NAME%\\" # placeholder CLEANUP_ROLE_NAME will be dynamically replaced during CodeBuild executio\\n        - type: exact\\n          value: OrganizationAccountAccessRole\\n        - type: glob\\n          value: stacksets-exec-*\\n        - type: glob\\n          value: AWSReservedSSO_*\\n        - type: contains\\n          value: AWSControlTower\\n        - type: glob\\n          value: aws-controltower-*\\n      IAMRolePolicy:\\n        - property: \\"role:RoleName\\"\\n          type: exact\\n          value: \\"%CLEANUP_ROLE_NAME%\\" # placeholder CLEANUP_ROLE_NAME will be dynamically replaced during CodeBuild execution\\n        - property: \\"role:RoleName\\"\\n          type: exact\\n          value: OrganizationAccountAccessRole\\n        - property: \\"role:RoleName\\"\\n          type: glob\\n          value: stacksets-exec-*\\n        - type: glob\\n          value: AWSReservedSSO_*\\n        - property: \\"role:RoleName\\"\\n          type: contains\\n          value: AWSControlTower\\n        - property: \\"role:RoleName\\"\\n          type: glob\\n          value: aws-controltower-*\\n      IAMRolePolicyAttachment:\\n        - property: RoleName\\n          type: exact\\n          value: \\"%CLEANUP_ROLE_NAME%\\" # placeholder CLEANUP_ROLE_NAME will be dynamically replaced during CodeBuild execution\\n        - property: RoleName\\n          type: exact\\n          value: OrganizationAccountAccessRole\\n        - property: RoleName\\n          type: glob\\n          value: stacksets-exec-*\\n        - type: glob\\n          value: AWSReservedSSO_*\\n        - property: RoleName\\n          type: contains\\n          value: AWSControlTower\\n        - property: RoleName\\n          type: glob\\n          value: aws-controltower-*\\n      IAMSAMLProvider:\\n        - type: contains\\n          value: AWSSSO\\n      LambdaFunction:\\n        - type: glob\\n          value: aws-controltower-*\\n      CloudWatchLogsLogGroup:\\n        - type: contains\\n          value: aws-controltower\\n      OSPackage:\\n        - type: glob\\n          value: pkg-*\\n        - type: glob\\n          value: G*\\n      SNSSubscription:\\n        - property: \\"ARN\\"\\n          type: contains\\n          value: \\"aws-controltower\\"\\n      SNSTopic:\\n        - type: glob\\n          value: aws-controltower-*\\n",
+        "Content": "regions:\\n  - global # further AWS regions will be added dynamically from CleanupConfig\\nbypass-alias-check-accounts:\\n  - \\"%CLEANUP_ACCOUNT_ID%\\"\\nsettings:\\n  CloudFormationStack:\\n    DisableDeletionProtection: true\\n    CreateRoleToDeleteStack: true\\n  CognitoUserPool:\\n    DisableDeletionProtection: true\\n  DSQLCluster:\\n    DisableDeletionProtection: true\\n  DynamoDBTable:\\n    DisableDeletionProtection: true\\n  EC2Image:\\n    IncludeDisabled: true\\n    IncludeDeprecated: true\\n    DisableDeregistrationProtection: true\\n  EC2Instance:\\n    DisableStopProtection: true\\n    DisableDeletionProtection: true\\n  ELBv2:\\n    DisableDeletionProtection: true\\n  LightsailInstance:\\n    ForceDeleteAddOns: true\\n  NeptuneCluster:\\n    DisableDeletionProtection: true\\n  NeptuneInstance:\\n    DisableClusterDeletionProtection: true\\n    DisableDeletionProtection: true\\n  NeptuneGraph:\\n    DisableDeletionProtection: true\\n  QLDBLedger:\\n    DisableDeletionProtection: true\\n  QuickSightSubscription:\\n    DisableTerminationProtection: true\\n  RDSInstance:\\n    DisableDeletionProtection: true\\n  S3Bucket:\\n    BypassGovernanceRetention: true\\n    RemoveObjectLegalHold: true\\nresource-types:\\n  excludes:\\n    - S3Object # Let the S3Bucket delete all Objects instead of individual objects (optimization)\\n    - ConfigServiceConfigurationRecorder\\n    - ConfigServiceDeliveryChannel\\nblocklist:\\n  - \\"%HUB_ACCOUNT_ID%\\" # placeholder HUB_ACCOUNT_ID will be dynamically replaced during CodeBuild execution\\naccounts:\\n  \\"%CLEANUP_ACCOUNT_ID%\\": # placeholder CLEANUP_ACCOUNT_ID will be dynamically replaced during CodeBuild execution\\n    filters:\\n      CloudFormationStack:\\n        - type: glob\\n          value: StackSet-Isb-* # protects sandbox account stack set instance from being deleted\\n      CloudTrailTrail:\\n        - type: glob\\n          value: aws-controltower-*\\n        - type: exact\\n          value: all-org-cloud-trail\\n        - type: exact\\n          value: trail-yow # non-existent trail Nuke otherwise errors on; see docs/LESSONS-LEARNED.md #1 (87 cleanup failures, May 2026)\\n      CloudWatchEventsRule:\\n        - property: Name\\n          type: glob\\n          value: aws-controltower-*\\n        - property: Name\\n          type: contains\\n          value: AWSControlTower\\n      IAMRole:\\n        - type: exact\\n          value: \\"%CLEANUP_ROLE_NAME%\\" # placeholder CLEANUP_ROLE_NAME will be dynamically replaced during CodeBuild executio\\n        - type: exact\\n          value: OrganizationAccountAccessRole\\n        - type: glob\\n          value: stacksets-exec-*\\n        - type: glob\\n          value: AWSReservedSSO_*\\n        - type: contains\\n          value: AWSControlTower\\n        - type: glob\\n          value: aws-controltower-*\\n      IAMRolePolicy:\\n        - property: \\"role:RoleName\\"\\n          type: exact\\n          value: \\"%CLEANUP_ROLE_NAME%\\" # placeholder CLEANUP_ROLE_NAME will be dynamically replaced during CodeBuild execution\\n        - property: \\"role:RoleName\\"\\n          type: exact\\n          value: OrganizationAccountAccessRole\\n        - property: \\"role:RoleName\\"\\n          type: glob\\n          value: stacksets-exec-*\\n        - type: glob\\n          value: AWSReservedSSO_*\\n        - property: \\"role:RoleName\\"\\n          type: contains\\n          value: AWSControlTower\\n        - property: \\"role:RoleName\\"\\n          type: glob\\n          value: aws-controltower-*\\n      IAMRolePolicyAttachment:\\n        - property: RoleName\\n          type: exact\\n          value: \\"%CLEANUP_ROLE_NAME%\\" # placeholder CLEANUP_ROLE_NAME will be dynamically replaced during CodeBuild execution\\n        - property: RoleName\\n          type: exact\\n          value: OrganizationAccountAccessRole\\n        - property: RoleName\\n          type: glob\\n          value: stacksets-exec-*\\n        - type: glob\\n          value: AWSReservedSSO_*\\n        - property: RoleName\\n          type: contains\\n          value: AWSControlTower\\n        - property: RoleName\\n          type: glob\\n          value: aws-controltower-*\\n      IAMSAMLProvider:\\n        - type: contains\\n          value: AWSSSO\\n      LambdaFunction:\\n        - type: glob\\n          value: aws-controltower-*\\n      CloudWatchLogsLogGroup:\\n        - type: contains\\n          value: aws-controltower\\n      OSPackage:\\n        - type: glob\\n          value: pkg-*\\n        - type: glob\\n          value: G*\\n      SNSSubscription:\\n        - property: \\"ARN\\"\\n          type: contains\\n          value: \\"aws-controltower\\"\\n      SNSTopic:\\n        - type: glob\\n          value: aws-controltower-*\\n",
         "ContentType": "application/x-yaml",
         "Description": {
           "Fn::Join": [

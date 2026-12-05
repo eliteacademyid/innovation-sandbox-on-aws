@@ -56,8 +56,12 @@ describe("service control policies and the observability link", () => {
       ),
     );
 
-    expect(allowlisted.length).toBeGreaterThan(0);
+    // Elitery fork: the AWS Nuke allowlist SCP is replaced by AllowAllServices
+    // (an Action allowlist, no NotAction), so there may be no NotAction
+    // allowlist at all. oam is instead denied explicitly in the restrictions
+    // SCP, which the next test checks.
     expect(
+
       allowlisted.filter((entry) => entry.toLowerCase().includes(": oam:")),
     ).toEqual([]);
   });

@@ -183,9 +183,31 @@ export function getInnovationSandboxAwsNukeSupportedServicesScp(
   );
 
   const statement = policy.Statement[0];
+
+  // Statements written as a static Action allowlist (e.g. a blanket "Allow *")
+  // don't support the AdditionalAllowedServices/principal-exception injection
+  // - there's nothing meaningful to add to an already-unrestricted allow, and
+  // AWS Organizations rejects an empty NotAction array, so this path can't be
+  // emulated with NotAction:[] either. It's reproduced as-is, Condition and all.
+  if (statement?.Action) {
+    const actionJson = JSON.stringify(statement.Action);
+    const resourceJson = JSON.stringify(statement.Resource);
+    const conditionJson = statement.Condition
+      ? `,"Condition":${JSON.stringify(statement.Condition)}`
+      : "";
+    return {
+      "Fn::Join": [
+        "",
+        [
+          `{"Version":"${policy.Version}","Statement":[{"Sid":"${statement.Sid}","Effect":"${statement.Effect}","Action":${actionJson},"Resource":${resourceJson}${conditionJson}}]}`,
+        ],
+      ],
+    };
+  }
+
   if (!statement?.NotAction || !statement.Condition) {
     throw new Error(
-      "Invalid Allowed Services SCP: missing NotAction or Condition in first statement",
+      "Invalid Allowed Services SCP: missing Action/NotAction or Condition in first statement",
     );
   }
 
