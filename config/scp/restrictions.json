@@ -16,9 +16,7 @@
         "iam:DeleteAccountAlias",
         "iam:CreateSAMLProvider",
         "iam:DeleteSAMLProvider",
-        "iam:UpdateSAMLProvider",
-        "iam:CreateOpenIDConnectProvider",
-        "iam:DeleteOpenIDConnectProvider"
+        "iam:UpdateSAMLProvider"
       ],
       "Resource": [
         "*"
@@ -41,8 +39,6 @@
         "aws-portal:ModifyBilling",
         "aws-portal:ModifyPaymentMethods",
         "aws-portal:ModifyAccount",
-        "budgets:ModifyBudget",
-        "budgets:DeleteBudget",
         "ce:CreateAnomalyMonitor",
         "ce:CreateAnomalySubscription",
         "ce:CreateCostCategoryDefinition",
