@@ -1743,9 +1743,7 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
                 "iam:DeleteAccountAlias",
                 "iam:CreateSAMLProvider",
                 "iam:DeleteSAMLProvider",
-                "iam:UpdateSAMLProvider",
-                "iam:CreateOpenIDConnectProvider",
-                "iam:DeleteOpenIDConnectProvider"
+                "iam:UpdateSAMLProvider"
               ],
               "Condition": {
                 "ArnNotLike": {
@@ -1789,8 +1787,6 @@ exports[`IsbAccountPoolStack Snapshot > matches the snapshot 1`] = `
                 "aws-portal:ModifyPaymentMethods",
                 "aws-portal:ViewBilling",
                 "aws-portal:ViewPaymentMethods",
-                "budgets:ModifyBudget",
-                "budgets:DeleteBudget",
                 "ce:CreateAnomalyMonitor",
                 "ce:CreateAnomalySubscription",
                 "ce:CreateCostCategoryDefinition",
